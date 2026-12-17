@@ -1,0 +1,26 @@
+/* Admin page only; colours and the plan itself come from style.css */
+[hidden]{display:none!important}
+.admin h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0}
+.login{max-width:360px;margin:8vh auto;display:grid;gap:20px;justify-items:start}
+.login img{background:#fff;border-radius:16px;padding:8px}
+.login form{display:grid;gap:10px;width:100%;background:var(--soft);border-radius:20px;padding:24px}
+.login label{font-weight:600}
+.login input{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--mute);background:var(--paper);color:var(--ink)}
+.login .err{min-height:1.5em}
+.err{color:#c22f12;margin:0}[data-view=night] .err{color:#ff9d80}
+#app{max-width:1240px;margin:auto;padding:8px 12px 150px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.top nav,.pickers,.acts{display:flex;flex-wrap:wrap;gap:8px}
+.admin .pill{cursor:pointer}
+.pickers .pill[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.how{margin:18px 0 10px;color:var(--mute)}
+.admin #stage{display:block;max-height:none;visibility:visible;opacity:1;overflow:visible}
+.admin .pl{cursor:pointer}.admin .plan [data-k]{pointer-events:none}
+.dock{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:14px max(24px,calc(50vw - 608px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0002}
+.dock p{margin:0;font-weight:600;flex:1 1 260px}
+.dock .back{margin-left:6px}
+.acts .pill{display:inline-flex;align-items:center;gap:8px}
+.acts .pill::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--p-plot);box-shadow:inset 0 0 0 1.5px var(--p-line)}
+.acts [data-to=hold]::before{background:var(--hold);box-shadow:none}.acts [data-to=sold]::before{background:var(--mute);box-shadow:none}
+.admin button:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){#app{padding-inline:4px}.dock{padding:12px 16px}.dock p{flex-basis:100%}.acts{width:100%}.acts .pill{flex:1;justify-content:center;padding-inline:8px}}

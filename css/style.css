@@ -86,3 +86,5 @@ footer{display:grid;grid-template-columns:150px 1fr 1fr;gap:24px 56px;align-item
 .hero .bg{object-position:50% 60%}.eve .bg{object-position:70% 60%}.eve::before{background:linear-gradient(90deg,#0a122099,#0a122010 70%)}
 
 .plan .pt{font-weight:800;letter-spacing:.02em}#stage:not([data-site=mudhol]) .plan:not(.zoomed) .pt{transform:translateY(3px)}.plan .pl.bk polygon{fill:color-mix(in srgb,var(--mute) 38%,var(--p-plot))}.plan .pl.bk text{opacity:.9}.plan .pl.bk.on polygon{fill:var(--go)}
+.st.ok::before{background:var(--p-plot);box-shadow:inset 0 0 0 1.5px var(--p-line)}
+.plan .pl.hl.on polygon{fill:var(--go)}

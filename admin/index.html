@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot status | R.K. Land Developers</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/images/favicon.png">
+<script>try{if(localStorage.getItem("view")=="night")document.documentElement.dataset.view="night"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/admin.css"></head>
+<body class="admin">
+
+<main id="login" class="login" hidden>
+  <img src="/images/logo.png" alt="R.K. Land Developers" width="150">
+  <h1>Plot status</h1>
+  <form id="lf">
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="le" class="err" role="alert"></p>
+    <button class="pill go">Log in</button>
+  </form>
+  <a href="/">Back to the website</a>
+</main>
+
+<div id="app" hidden>
+  <header class="top"><h1>Plot status</h1><nav><a class="pill" href="/" target="_blank" rel="noopener">View website</a><button class="pill" id="out">Log out</button></nav></header>
+  <div class="pickers" id="pick-site" role="group" aria-label="Site"></div>
+  <p class="how">Tap one or more plots, then choose their status below.</p>
+  <div id="sum"></div>
+  <div id="stage"><div class="paper"><div class="scrl" id="plan"></div></div></div>
+  <div class="dock" role="group" aria-label="Change status">
+    <p id="msg" role="status"></p>
+    <div class="acts"><button class="pill" data-to="available">Available</button><button class="pill" data-to="hold">On hold</button><button class="pill" data-to="sold">Sold</button></div>
+  </div>
+</div>
+
+<script src="/js/data.js"></script><script src="/js/plan.js"></script><script src="/js/admin.js"></script>
+</body></html>

@@ -1,2 +1,4 @@
 .claude/
 storyboard.html
+node_modules/
+.local-status.json
