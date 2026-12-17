@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-view="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R.K. Land Developers</title>
+<meta name="description" content="R.K. Land Developers turns barren land into NA-approved residential plots in Mudhol, Ramdurg and Mahalingpur, Karnataka. Explore each layout plot by plot.">
+<meta property="og:title" content="R.K. Land Developers"><meta property="og:description" content="Trust first, then the land. Plots in Mudhol, Ramdurg and Mahalingpur, Karnataka."><meta property="og:image" content="images/hero.jpg">
+<script>try{if(localStorage.getItem("view")=="night")document.documentElement.dataset.view="night"}catch(e){}</script>
+<link rel="icon" href="images/favicon.png"><link rel="preload" as="image" href="images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400..700&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="css/style.css"></head>
+<body id="top"><a class="skip" href="#sites">Skip to our sites</a>
+<header class="panel hero"><img class="bg" src="images/hero.jpg" alt="Marked open plots along a tree-lined road under a clear sky"><img class="bg night" src="images/evening.jpg" alt="">
+ <nav><a class="logo" href="#top"><img src="images/logo.png" alt="RK Land Developers, home" width="520" height="464"></a>
+  <div class="links"><a href="#sites">Our sites</a><a href="#why">Why us</a><a href="#where">Map</a><a href="#about">About</a></div>
+  <button class="view" id="view" role="switch" aria-checked="false" aria-label="Night view"><i></i><span>Day</span></button>
+  <a class="pill go book" href="#visit">Book a visit</a></nav>
+ <div class="say"><h1>We turn barren land into addresses</h1><p>Measured, NA-approved plots in Mudhol, Ramdurg and Mahalingpur. We plan the roads, drains, water and lights, so you can plan the house.</p>
+  <a class="pill go" href="#sites">See the plots</a></div>
+ <div class="foot"><div id="cards"></div></div></header>
+<main>
+<section class="wrap" id="process"><div class="head"><h2>This is what we do to dry ground</h2><p>Stony, unused ground on one side, a planned layout on the other. Drag the handle to compare.</p></div>
+ <div id="ba"><img src="images/hero.jpg" alt="After: the same land with a road and marked plots"><div class="before"><img src="images/barren.jpg" alt="Before: dry, stony, unused land"></div><span class="lb">Before</span><span class="la">After</span><i class="hd"></i><input type="range" id="range" min="0" max="100" value="46" aria-label="Compare before and after"></div>
+ <div class="two"><ul id="steps"></ul><div id="sp" aria-live="polite"></div></div></section>
+<section class="wrap" id="why" style="padding-top:0"><div class="why"><div class="shot"><img src="images/street.jpg" alt="A finished layout road with a street light, covered drain, footpath and corner stones" loading="lazy">
+  <button class="dot" data-w="light" style="left:32.500%;top:13%" aria-label="Street lights"></button><button class="dot" data-w="road" style="left:18%;top:66%" aria-label="Wider roads"></button><button class="dot" data-w="water" style="left:54%;top:59.500%" aria-label="Water supply"></button><button class="dot" data-w="drain" style="left:71%;top:76%" aria-label="Better drainage"></button><button class="dot" data-w="stone" style="left:80%;top:57%" aria-label="Marked corners"></button></div>
+ <div><h2>Trust first. Then the land.</h2><p class="lead">Anyone can sell you a piece of ground. We want you to still be happy with it when your children live there. So the things that cause trouble later are the things we settle first.</p>
+ <ul class="pts">
+  <li><b>NA-approved plots</b><p>The land is approved for non-agricultural use, so you can plan a home on it without a struggle over conversion later.</p></li>
+  <li data-w="road"><b>Wider roads</b><p>Internal roads planned at 30 feet or more. Two vehicles pass with ease, and a lorry can reach your plot when you build.</p></li>
+  <li data-w="drain"><b>Better drainage</b><p>Drains follow the road edges and lead the rain out of the layout, not into your foundation.</p></li>
+  <li data-w="water"><b>Water supply</b><p>A supply line is planned along the roads, so a connection is close by on the day you start building.</p></li>
+  <li data-w="light"><b>Better street lights</b><p>Lights along every road, so the way home feels safe after dark. Use the day and night switch at the top to see the idea.</p></li>
+  <li data-w="stone"><b>Corners you can touch</b><p>Every plot is measured and marked. Walk its four sides before you say yes.</p></li></ul></div></div>
+ <div class="limits"><h3>And when a site has limits, you hear it from us</h3><div><p>No two sites are the same. Slope, soil, access, power lines and local rules can limit what one layout can offer compared with another.</p><p>At Mudhol, a 220 kV line crosses the ground. We kept that stretch as park instead of selling plots under it. Tell us what you want to build, and we will advise you on the site and plot that suit it.</p><a class="pill go" id="advice" target="_blank" rel="noopener">Ask for our advice</a></div></div></section>
+<section class="panel" id="sites"><div class="head"><h2>Pick a town, then walk the plots</h2><p>Each tile opens its layout. Tap any plot for its size, sides and road.</p></div>
+ <div class="tabs" id="tabs"></div><div id="stage"><div></div></div></section>
+<section class="wrap" id="where"><div class="head"><h2>Three sites around one office</h2><p>Pins mark the town or village. We share the exact spot when you book a visit, and can meet you in Jamkhandi first.</p></div>
+ <div class="mapbox"><div class="mside"><ul id="mlist"></ul><button class="pill" id="all">Show them all</button></div><div id="map"></div></div></section>
+<section class="wrap faq" id="faq"><h2>Before you buy a plot, anywhere</h2><div>
+ <details open><summary>What does NA approved mean?</summary><p>NA stands for non-agricultural. Farm land has to be converted before homes can be built on it. With an approved plot, that step is already behind you.</p></details>
+ <details><summary>Which papers should I ask to see?</summary><p>Ask for the conversion order, the approved layout plan, the title documents and the encumbrance certificate, which shows registered loans or claims on the land. Have a lawyer read them. A good seller will never mind.</p></details>
+ <details><summary>How big is a gunta?</summary><p>One gunta is 1,089 square feet, and 40 guntas make an acre. A 30 by 40 foot plot is 1,200 square feet, a little over one gunta.</p></details>
+ <details><summary>Are the layouts on this page final?</summary><p>Mudhol is traced from our survey drawing. Ramdurg and Mahalingpur are illustrative until their surveys are ready, so their plot numbers and sizes will change. Always go by the signed survey copy.</p></details></div></section>
+<section class="panel eve" id="visit"><img class="bg" src="images/evening.jpg" alt="" loading="lazy"><div class="ehead"><h2>Come and stand on it</h2><p>A plan can only tell you so much. Walk the road, find the corner stones, feel where the evening breeze comes from. Pick a day and we will meet you there.</p></div>
+ <form id="form"><label for="f-name">Your name<input id="f-name" required autocomplete="name"></label>
+ <div class="pair"><label for="f-site">Site<select id="f-site"></select></label><label for="f-date">Day<input id="f-date" type="date"></label></div><label for="f-note">What would you like to build?<textarea id="f-note" rows="3"></textarea></label><button class="pill go" id="send">Write to us on WhatsApp</button><p id="msg" role="status"></p></form></section>
+<section class="wrap" id="about"><div class="about"><div class="atext"><h2>Talk to the family behind the land</h2><p>Riyaz Awati and his son Ubed run R.K. Land Developers from Jamkhandi. When you call, one of them answers. When you visit, one of them walks the site with you.</p><h3>Our office</h3><p id="office"></p><a class="pill" id="odir" target="_blank" rel="noopener">Get directions</a><h3>Message or follow us</h3><div class="social"></div></div><ul id="people"></ul></div></section>
+</main>
+<footer class="panel"><img src="images/logo.png" alt="RK Land Developers" width="520" height="464" loading="lazy"><p>Plots in Mudhol, Ramdurg and Mahalingpur<br>Karnataka, India</p><div><div id="reach"></div><div class="social"></div></div><p class="fine">© <span id="yr"></span> R.K. Land Developers. Landscape pictures are computer-generated visualisations, not photographs of the sites.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
