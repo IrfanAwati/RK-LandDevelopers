@@ -48,7 +48,7 @@ window.KN = {
   "{x} acres": "{x} ಎಕರೆ", "About {x}": "ಸುಮಾರು {x}", "{x} ft": "{x} ಅಡಿ", "{x} sq ft": "{x} ಚದರ ಅಡಿ", "sq ft": "ಚದರ ಅಡಿ", "{a} to {b} sq ft": "{a} ರಿಂದ {b} ಚದರ ಅಡಿ",
   "Plots": "ನಿವೇಶನಗಳು", "Land": "ಭೂಮಿ", "Plot areas": "ನಿವೇಶನದ ವಿಸ್ತೀರ್ಣ", "Open green": "ಹಸಿರು ಪ್ರದೇಶ", "What is in this layout": "ಈ ಬಡಾವಣೆಯಲ್ಲಿ ಏನಿದೆ",
   "Get directions": "ದಾರಿ ನೋಡಿ", "Directions": "ದಾರಿ", "Back to site overview": "ಬಡಾವಣೆಯ ವಿವರಕ್ಕೆ ಹಿಂತಿರುಗಿ", "{x} site": "{x} ಬಡಾವಣೆ",
-  "Plot {n}": "ನಿವೇಶನ {n}", "Surveyed sides": "ಸರ್ವೆ ಅಳತೆ", "In feet": "ಅಡಿಗಳಲ್ಲಿ", "Dimensions": "ಅಳತೆ", "Odd shape, within {x} ft": "ಅಸಮ ಆಕಾರ, {x} ಅಡಿಯೊಳಗೆ",
+  "Plot {n}": "ನಿವೇಶನ {n}", "Planned sides": "ಯೋಜಿತ ಅಳತೆ", "Surveyed sides": "ಸರ್ವೆ ಅಳತೆ", "In feet": "ಅಡಿಗಳಲ್ಲಿ", "Dimensions": "ಅಳತೆ", "Odd shape, within {x} ft": "ಅಸಮ ಆಕಾರ, {x} ಅಡಿಯೊಳಗೆ",
   "{d} {x} m": "{d} {x} ಮೀ", "In guntas": "ಗುಂಟೆಗಳಲ್ಲಿ", "Road side": "ರಸ್ತೆ ಇರುವ ದಿಕ್ಕು", "{x} (corner)": "{x} (ಮೂಲೆ)", "{a} and {b}": "{a} ಮತ್ತು {b}",
   "North": "ಉತ್ತರ", "South": "ದಕ್ಷಿಣ", "East": "ಪೂರ್ವ", "West": "ಪಶ್ಚಿಮ", "north": "ಉತ್ತರ", "south": "ದಕ್ಷಿಣ", "east": "ಪೂರ್ವ", "west": "ಪಶ್ಚಿಮ", "N": "ಉ",
   "Opens on to": "ಎದುರಿನ ರಸ್ತೆ", "9 m (30 ft)": "9 ಮೀ (30 ಅಡಿ)", "Internal road": "ಒಳ ರಸ್ತೆ", "Internal and village road": "ಒಳ ರಸ್ತೆ ಮತ್ತು ಗ್ರಾಮ ರಸ್ತೆ",

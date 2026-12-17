@@ -112,14 +112,17 @@ const back='<button class="back" data-back>Back to site overview</button>';
 /* every plot has its own address, such as #mudhol-12; ?lang=kn opens it in Kannada */
 const linkTo=(s,p)=>location.origin+location.pathname+(KA?"?lang=kn":"")+"#"+s.id+"-"+p.n;
 const shareUrl=(s,p)=>"https://wa.me/?text="+encodeURIComponent(T("Plot {n}, {site}: {area} sq ft, road on the {face}.",{n:p.n,site:s.name,area:num(p.a),face:faces(p.face,1)})+(s.survey?"":" "+T("This layout is illustrative until its survey is ready."))+"\n"+T("R.K. Land Developers")+"\n"+linkTo(s,p));
+/* length of each side in metres, grouped by the way it faces; a cut corner can give one direction two sides */
+const sides=P=>{const g={North:[],East:[],South:[],West:[]};P.forEach((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)/FT;if(l>.1)g[Math.abs(dx)>=Math.abs(dy)?(dx>0?"North":"South"):(dy>0?"East":"West")].push(l.toFixed(2))});
+ return Object.keys(g).filter(d=>g[d].length).map(d=>T("{d} {x} m",{d:T(d),x:g[d].join(" + ")})).join("<br>")};
 const plotInfo=(s,p)=>{const st=state(s,p),r=[["Status",st?`<span class="st ${st=="Sold"?"bk":st=="On hold"?"hl":"ok"}">${T(st)}</span>`:T("Ask us")]];
- if(s.survey)r.push(["Surveyed sides",["North","East","South","West"].map((d,i)=>T("{d} {x} m",{d:T(d),x:p.m[i].toFixed(2)})).join("<br>")],["In feet",T("About {x}",{x:ft(p.label)})]);else r.push(["Dimensions",p.cut?T("Odd shape, within {x} ft",{x:p.label}):ft(p.label)]);
+ if(s.survey)r.push(["Surveyed sides",["North","East","South","West"].map((d,i)=>T("{d} {x} m",{d:T(d),x:p.m[i].toFixed(2)})).join("<br>")],["In feet",T("About {x}",{x:ft(p.label)})]);else r.push(["Planned sides",sides(p.p)],["In feet",p.cut?T("Odd shape, within {x} ft",{x:p.label}):ft(p.label)]);
  r.push(["In guntas",(p.a/1089).toFixed(2)],["Road side",p.face.length>1?T("{x} (corner)",{x:faces(p.face)}):faces(p.face)],["Opens on to",T(p.road.n)+", "+(s.survey?T("9 m (30 ft)"):ft(p.road.w))]);
  return`<div>${back}<h3>${T("Plot {n}",p)}</h3><p class="where">${esc(s.name)}, ${esc(s.district)}</p><p class="big">${num(p.a)} <small>sq ft</small></p>${st=="Sold"?"":`<p class="act"><button class="pill go" data-ask="${p.n}">Ask about this plot</button></p>`}<div class="share"><h4>Show this plot to your family</h4><a class="pill" href="${esc(shareUrl(s,p))}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="pill" data-copy="${p.n}">Copy link</button></div></div><div>${dl(r)}<h4>At the plot edge</h4>${chips(["road","drain","water","light"])}</div>`};
 const amInfo=(s,k)=>{const r=({road:()=>[["Width",s.survey?"9 metres (30 ft)":[...new Set(s.roads.map(r=>r.w))].sort((a,b)=>b-a).map((w,i,a)=>a.length>1?T("{a} ft and {b} ft",{a:a[0],b:a[1]}):ft(w))[0]]],park:()=>[["Area",sq(s.survey?s.park:s.areas.filter(a=>a.k=="park").reduce((t,a)=>t+area(clip(rect(a.r),s.boundary)),0))]],path:()=>[["Width","3 metres (10 ft)"]],power:()=>[["Buffer marked on the survey","17.5 m each side"]],gate:()=>s.survey?[["From","The 10 m village road, south side"]]:[]}[k]||(()=>[]))();
  return`<div>${back}<h3>${K[k].t}</h3><p class="where">${T("{x} site",{x:esc(s.name)})}</p></div><div><p>${K[k].d}</p>${dl(r)}</div>`};
 
-const show=(html,moved)=>{const i=$("#info");i.innerHTML=html;speak(i);i.scrollTop=0;if(moved&&(innerWidth<960||stage.dataset.site=="mudhol"))i.scrollIntoView({behavior:calm?"auto":"smooth",block:"nearest"})};
+const show=(html,moved)=>{const i=$("#info");i.innerHTML=html;speak(i);i.scrollTop=0;if(moved)i.scrollIntoView({behavior:calm?"auto":"smooth",block:"nearest"})};
 const clear=()=>$$(".on",stage).forEach(e=>e.classList.remove("on"));
 const pickAm=(s,k)=>{clear();const P=$(".plan",stage);P.classList.remove("no-"+k);const t=$(`[data-layer="${k}"]`,stage);if(t)t.setAttribute("aria-pressed","true");$$(`[data-k="${k}"]`,P).forEach(e=>e.classList.add("on"));show(amInfo(s,k),true)};
 const addr=h=>history.replaceState(null,"",location.pathname+location.search+(h?"#"+h:""));
@@ -142,7 +145,7 @@ stage.addEventListener("click",e=>{const s=D.sites.find(s=>s.id==open),c=q=>e.ta
  if(t=c("[data-n]"))pickPlot(s,+t.dataset.n);else if(t=c("[data-k]"))pickAm(s,t.dataset.k);else if(t=c("[data-am]"))pickAm(s,t.dataset.am);
  else if(c("[data-back]")){clear();show(overview(s))}
  else if(t=c("[data-layer]")){const on=t.getAttribute("aria-pressed")!="true";t.setAttribute("aria-pressed",on);$(".plan",stage).classList.toggle("no-"+t.dataset.layer,!on)}
- else if(t=c("[data-z]")){const w=$(".scrl",stage),r=(w.scrollLeft+w.clientWidth/2)/w.scrollWidth,q=(w.scrollTop+w.clientHeight/2)/w.scrollHeight;zoom=Math.min(3,Math.max(1,zoom+.5*t.dataset.z));$(".plan",stage).style.width=zoom*100+"%";w.scrollLeft=r*w.scrollWidth-w.clientWidth/2;w.scrollTop=q*w.scrollHeight-w.clientHeight/2}
+ else if(t=c("[data-z]")){const w=$(".scrl",stage),r=(w.scrollLeft+w.clientWidth/2)/w.scrollWidth,q=(w.scrollTop+w.clientHeight/2)/w.scrollHeight;zoom=Math.min(3,Math.max(1,zoom+.5*t.dataset.z));$(".plan",stage).style.setProperty("--z",zoom);$(".plan",stage).classList.toggle("zoomed",zoom>1);w.scrollLeft=r*w.scrollWidth-w.clientWidth/2;w.scrollTop=q*w.scrollHeight-w.clientHeight/2}
  else if(t=c("[data-ask]")){$("#f-site").value=s.name;$("#f-note").value=T("I would like to know more about plot {n} ({area} sq ft).",{n:t.dataset.ask,area:num(s.list.find(p=>p.n==t.dataset.ask).a)});go($("#visit"))}
  else if(t=c("[data-copy]")){const u=linkTo(s,{n:t.dataset.copy}),ok=()=>{t.textContent=T("Link copied")};navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>prompt(T("Copy link"),u)):prompt(T("Copy link"),u)}});
 stage.addEventListener("keydown",e=>{const t=e.target.closest(".hit");if(t&&(e.key=="Enter"||e.key==" ")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
@@ -168,9 +171,9 @@ $("#advice").href=`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(T("Hell
 const ba=$("#ba"),rg=$("#range"),set=()=>ba.style.setProperty("--x",rg.value+"%");rg.addEventListener("input",set);set();
 
 /* ---------- steps ---------- */
-const steps=[["Find the land","images/barren.jpg","We look where others drive past","Idle, uneven ground is our starting point. We study its access, slope and soil before anything else."],
-["Survey and plan","images/masterplan.jpg","Roads first, plots second","We place the roads and the park, then measure the plots around them. That way no plot is left without a proper road."],
-["Build the basics","images/street.jpg","The work you will never have to redo","Levelling, roads, kerbs and drains come before the plots are handed over, because they are hard to add once homes stand."],
+const steps=[["Find the land","images/survey.jpg","We look where others drive past","Idle, uneven ground is our starting point. We study its access, slope and soil before anything else."],
+["Survey and plan","images/layout.jpg","Roads first, plots second","We place the roads and the park, then measure the plots around them. That way no plot is left without a proper road."],
+["Build the basics","images/building.jpg","The work you will never have to redo","Levelling, roads, kerbs and drains come before the plots are handed over, because they are hard to add once homes stand."],
 ["Hand over your plot","images/plot.jpg","The next chapter is yours","You receive a measured plot with its corners marked. What you build on it, and when, is up to you."]];
 const sl=$("#steps"),step=i=>{$$("button",sl).forEach((b,j)=>b.setAttribute("aria-pressed",i==j));$("#sp").innerHTML=`<img src="${steps[i][1]}" alt="${T(steps[i][2])}"><p><b>${T(steps[i][2])}</b></p><p>${T(steps[i][3])}</p>`};
 sl.innerHTML=steps.map((s,i)=>`<li><button data-i="${i}">${s[0]}<span class="ring">${arrow}</span></button></li>`).join("");sl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)step(+b.dataset.i)});step(1);
