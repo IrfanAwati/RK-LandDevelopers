@@ -1,9 +1,9 @@
-import { endSession, json, ready, rightPassword, signedIn, startSession } from "./_lib.mjs";
+import { endSession, json, missing, ready, rightPassword, signedIn, startSession } from "./_lib.mjs";
 
 /* slows down guessing: after 8 wrong tries, this server waits 10 minutes */
 let wrong = [];
 
-export const GET = request => json({ ready: ready(), signedIn: signedIn(request) });
+export const GET = request => json({ ready: ready(), missing: missing(), signedIn: signedIn(request) });
 
 export async function POST(request) {
   if (!ready()) return json({ error: "setup" }, 503);

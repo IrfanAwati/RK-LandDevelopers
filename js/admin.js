@@ -4,6 +4,7 @@ const login=$("#login"),app=$("#app"),stage=$("#stage"),msg=$("#msg"),words={ava
 let site=D.sites[0],chosen=new Set(),undo=null,busy=false;
 const call=async(url,opt={})=>{const r=await fetch(url,{...opt,headers:opt.body?{"Content-Type":"application/json"}:{}}),d=await r.json().catch(()=>({error:"server"}));if(!r.ok)throw Error(d.error||"server");return d};
 const why={password:"That password is not right. Try again.",wait:"Too many wrong tries. Wait 10 minutes, then try again.",setup:"The login is not set up yet. Add ADMIN_PASSWORD (8 characters or more) in the Vercel project, then redeploy.",storage:"The change was not saved, because the storage did not answer. Check that the Blob store is connected in Vercel, then try again.",login:"Your login has ended. Log in again."};
+const setup=m=>(m||[]).map(k=>({password:"The password is not set up: ADMIN_PASSWORD was not found.",short:"ADMIN_PASSWORD is too short. Use 8 characters or more.",storage:"The storage is not connected: no Blob store was found."})[k]).concat(m&&m.length?"Fix this in the Vercel project, then redeploy.":[]).join(" ");
 const reason=e=>why[e.message]||"The website did not answer. Check your internet and try again.";
 const names=a=>(a.length>1?"Plots ":"Plot ")+(a.length>6?a.slice(0,6).join(", ")+" and "+(a.length-6)+" more":a.join(", "));
 const statusOf=n=>site.sold.includes(n)?"sold":site.hold.includes(n)?"hold":"available";
@@ -38,5 +39,5 @@ const enter=async()=>{let bad="";try{useStatus(await call("/api/status?fresh"))}
  login.hidden=true;app.hidden=false;paint();prompt2();if(bad)say(bad.replace("The change was not saved, because the","The"),"err")};
 $("#lf").addEventListener("submit",async e=>{e.preventDefault();const b=$("#lf button");b.disabled=true;$("#le").textContent="";try{await call("/api/login",{method:"POST",body:JSON.stringify({password:$("#pw").value})});$("#pw").value="";await enter()}catch(x){door(reason(x))}b.disabled=false});
 $("#out").addEventListener("click",async()=>{try{await call("/api/login",{method:"DELETE"});chosen.clear();door()}catch(e){say(reason(e),"err")}});
-call("/api/login").then(x=>x.signedIn?enter():door(x.ready?"":why.setup)).catch(e=>door(reason(e)));
+call("/api/login").then(x=>x.signedIn?enter():door(setup(x.missing))).catch(e=>door(reason(e)));
 }

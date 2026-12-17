@@ -13,6 +13,8 @@ const same = (a, b) => a.length === b.length && timingSafeEqual(a, b);
 const sign = t => createHmac("sha256", key()).update(t).digest("base64url");
 
 export const ready = () => password().length >= 8;
+/* names what is still missing in Vercel, never the values */
+export const missing = () => [!password() ? "password" : password().length < 8 ? "short" : "", process.env.LOCAL_STATUS || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID ? "" : "storage"].filter(Boolean);
 export const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 export const rightPassword = p => ready() && typeof p === "string" && p.length < 200 && same(scryptSync(p, "rk-land-developers", 32), key());
