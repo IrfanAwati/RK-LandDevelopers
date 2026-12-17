@@ -9,7 +9,7 @@ export async function GET(request) {
   if (fresh && !signedIn(request)) return json({ error: "login" }, 401);
   try {
     return json(await load() || {}, 200, fresh ? {} : { "Cache-Control": "public, max-age=0, s-maxage=10" });
-  } catch (e) { console.error("status read failed:", e.message); return json({ error: "storage", detail: String(e.message).slice(0, 160) }, 503); }
+  } catch (e) { console.error("status read failed:", e.message); return json({ error: "storage" }, 503); }
 }
 
 /* { changes: [{ site, plot, to: "sold" | "hold" | "available" }], base: the lists shown before anything was saved } */
