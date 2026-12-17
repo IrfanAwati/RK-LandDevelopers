@@ -37,7 +37,7 @@ const K={
  gate:{t:"Entrance",d:"The single way into the layout."},
  power:{t:"220 kV power line",d:"A high-tension line crosses the site here. The survey keeps this whole stretch as park and buffer, so no house plots sit beneath it."}};
 
-D.sites.forEach(s=>{s.en=s.name;s.name=KA?s.kn:s.name;s.district=pick(s,"district");s.line=pick(s,"line");s.sold=s.sold||[];s.hold=s.hold||[];
+D.sites.forEach(s=>{s.en=s.name;s.name=KA?s.kn:s.name;s.district=pick(s,"district");s.line=pick(s,"line");if(new URLSearchParams(location.search).has("demo")&&s.demo)Object.assign(s,s.demo);s.sold=s.sold||[];s.hold=s.hold||[];
  if(s.survey){
   /* scan pixels to feet, then turned a quarter so the long side lies flat */
   const f=3.72,wide=()=>innerWidth>760;s.tf=wide()?([x,y])=>[(3500-y)/f,(x-300)/f]:([x,y])=>[(x-300)/f,(y-250)/f];s.wide=wide();
@@ -54,9 +54,9 @@ D.sites.forEach(s=>{s.en=s.name;s.name=KA?s.kn:s.name;s.district=pick(s,"distric
 
 /* ---------- drawing ---------- */
 const hit=(k,inner,c="")=>`<g class="hit ${c}" data-k="${k}" tabindex="0" role="button" aria-label="${K[k].t}">${inner}</g>`;
-const state=(s,p)=>s.sold.includes(p.n)?"Sold":s.hold.includes(p.n)?"On hold":s.updated?"Available":"";
-const plotSvg=(s,p,poly,fs)=>{const[cx,cy]=mid(poly),st=state(s,p);
- return`<g class="hit pl${st=="Sold"?" bk":st=="On hold"?" hl":""}" data-n="${p.n}" data-size="${p.cut?"odd":p.label}" tabindex="0" role="button" aria-label="${T("Plot {n}",p)}, ${T("{x} sq ft",{x:num(p.a)})}${st?", "+T(st):""}"><polygon points="${pts(poly)}"/><text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" class="pn" font-size="${fs}">${p.n}</text><text x="${cx.toFixed(1)}" y="${(cy+fs*.85).toFixed(1)}" class="pd" font-size="${fs*.66}">${p.cut&&!s.survey?num(p.a):p.label}</text></g>`};
+const state=(s,p)=>s.sold.includes(p.n)?"Sold out":s.hold.includes(p.n)?"Booked":s.updated?"Available":"";
+const plotSvg=(s,p,poly,fs)=>{const[cx,cy]=mid(poly),st=state(s,p),tag=st=="Sold out"?T("SOLD"):st=="Booked"?T("BOOKED"):"";
+ return`<g class="hit pl${st=="Sold out"?" bk":st=="Booked"?" hl":""}" data-n="${p.n}" data-size="${p.cut?"odd":p.label}" tabindex="0" role="button" aria-label="${T("Plot {n}",p)}, ${T("{x} sq ft",{x:num(p.a)})}${st?", "+T(st):""}"><polygon points="${pts(poly)}"/><text x="${cx.toFixed(1)}" y="${(cy-(tag?2:0)).toFixed(1)}" class="pn" font-size="${fs}">${p.n}</text><text x="${cx.toFixed(1)}" y="${(cy+fs*.85).toFixed(1)}" class="${tag?"pt":"pd"}" font-size="${tag?fs*(st=="Booked"?.74:.88):fs*.66}">${tag?tag:p.cut&&!s.survey?num(p.a):p.label}</text></g>`};
 const dots=(P,c,r,extra="")=>P.map(([x,y])=>`${extra?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${extra}" class="halo"/>`:""}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`).join("");
 const frame=(s,x0,y0,w,h,body,north)=>`<svg viewBox="${x0} ${y0} ${w} ${h}" class="plan" role="group" aria-label="${T("Layout plan of the {x} site",{x:s.name})}"><defs><clipPath id="c-${s.id}"><polygon points="${pts(s.B)}"/></clipPath></defs>${body}
  <g class="nth" transform="translate(${x0+w-20} ${y0+20})"><path d="M0-13 5 4 0 0-5 4z" transform="rotate(${north})"/><text x="${north?-15:0}" y="${north?4:15}">N</text></g><g class="sc" transform="translate(${x0+12} ${y0+h-8})"><path d="M0-4V0H100V-4M50-3V0"/><text x="106" y="1">100 ft</text></g></svg>`;
@@ -115,10 +115,10 @@ const shareUrl=(s,p)=>"https://wa.me/?text="+encodeURIComponent(T("Plot {n}, {si
 /* length of each side in metres, grouped by the way it faces; a cut corner can give one direction two sides */
 const sides=P=>{const g={North:[],East:[],South:[],West:[]};P.forEach((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)/FT;if(l>.1)g[Math.abs(dx)>=Math.abs(dy)?(dx>0?"North":"South"):(dy>0?"East":"West")].push(l.toFixed(2))});
  return Object.keys(g).filter(d=>g[d].length).map(d=>T("{d} {x} m",{d:T(d),x:g[d].join(" + ")})).join("<br>")};
-const plotInfo=(s,p)=>{const st=state(s,p),r=[["Status",st?`<span class="st ${st=="Sold"?"bk":st=="On hold"?"hl":"ok"}">${T(st)}</span>`:T("Ask us")]];
+const plotInfo=(s,p)=>{const st=state(s,p),r=[["Status",st?`<span class="st ${st=="Sold out"?"bk":st=="Booked"?"hl":"ok"}">${T(st)}</span>`:T("Ask us")]];
  if(s.survey)r.push(["Surveyed sides",["North","East","South","West"].map((d,i)=>T("{d} {x} m",{d:T(d),x:p.m[i].toFixed(2)})).join("<br>")],["In feet",T("About {x}",{x:ft(p.label)})]);else r.push(["Planned sides",sides(p.p)],["In feet",p.cut?T("Odd shape, within {x} ft",{x:p.label}):ft(p.label)]);
  r.push(["In guntas",(p.a/1089).toFixed(2)],["Road side",p.face.length>1?T("{x} (corner)",{x:faces(p.face)}):faces(p.face)],["Opens on to",T(p.road.n)+", "+(s.survey?T("9 m (30 ft)"):ft(p.road.w))]);
- return`<div>${back}<h3>${T("Plot {n}",p)}</h3><p class="where">${esc(s.name)}, ${esc(s.district)}</p><p class="big">${num(p.a)} <small>sq ft</small></p>${st=="Sold"?"":`<p class="act"><button class="pill go" data-ask="${p.n}">Ask about this plot</button></p>`}<div class="share"><h4>Show this plot to your family</h4><a class="pill" href="${esc(shareUrl(s,p))}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="pill" data-copy="${p.n}">Copy link</button></div></div><div>${dl(r)}<h4>At the plot edge</h4>${chips(["road","drain","water","light"])}</div>`};
+ return`<div>${back}<h3>${T("Plot {n}",p)}</h3><p class="where">${esc(s.name)}, ${esc(s.district)}</p><p class="big">${num(p.a)} <small>sq ft</small></p>${st=="Sold out"?"":`<p class="act"><button class="pill go" data-ask="${p.n}">Ask about this plot</button></p>`}<div class="share"><h4>Show this plot to your family</h4><a class="pill" href="${esc(shareUrl(s,p))}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="pill" data-copy="${p.n}">Copy link</button></div></div><div>${dl(r)}<h4>At the plot edge</h4>${chips(["road","drain","water","light"])}</div>`};
 const amInfo=(s,k)=>{const r=({road:()=>[["Width",s.survey?"9 metres (30 ft)":[...new Set(s.roads.map(r=>r.w))].sort((a,b)=>b-a).map((w,i,a)=>a.length>1?T("{a} ft and {b} ft",{a:a[0],b:a[1]}):ft(w))[0]]],park:()=>[["Area",sq(s.survey?s.park:s.areas.filter(a=>a.k=="park").reduce((t,a)=>t+area(clip(rect(a.r),s.boundary)),0))]],path:()=>[["Width","3 metres (10 ft)"]],power:()=>[["Buffer marked on the survey","17.5 m each side"]],gate:()=>s.survey?[["From","The 10 m village road, south side"]]:[]}[k]||(()=>[]))();
  return`<div>${back}<h3>${K[k].t}</h3><p class="where">${T("{x} site",{x:esc(s.name)})}</p></div><div><p>${K[k].d}</p>${dl(r)}</div>`};
 
@@ -127,8 +127,8 @@ const clear=()=>$$(".on",stage).forEach(e=>e.classList.remove("on"));
 const pickAm=(s,k)=>{clear();const P=$(".plan",stage);P.classList.remove("no-"+k);const t=$(`[data-layer="${k}"]`,stage);if(t)t.setAttribute("aria-pressed","true");$$(`[data-k="${k}"]`,P).forEach(e=>e.classList.add("on"));show(amInfo(s,k),true)};
 const addr=h=>history.replaceState(null,"",location.pathname+location.search+(h?"#"+h:""));
 const pickPlot=(s,n)=>{clear();addr(s.id+"-"+n);$(`[data-n="${n}"]`,stage).classList.add("on");show(plotInfo(s,s.list.find(p=>p.n==n)),true)};
-const legend=s=>{const c=k=>s.list.filter(p=>state(s,p)==k).length;if(!s.updated&&!c("Sold")&&!c("On hold"))return"";
- return`<p class="legend">${[["ok","Available"],["hl","On hold"],["bk","Sold"]].filter(x=>c(x[1])).map(x=>`<span class="st ${x[0]}">${T(x[1])} ${c(x[1])}</span>`).join("")}${s.updated?`<span>${T("Updated {x}",{x:day(s.updated,{day:"numeric",month:"long",year:"numeric"})})}</span>`:""}</p>`};
+const legend=s=>{const c=k=>s.list.filter(p=>state(s,p)==k).length;if(!s.updated&&!c("Sold out")&&!c("Booked"))return"";
+ return`<p class="legend">${[["ok","Available"],["hl","Booked"],["bk","Sold out"]].filter(x=>c(x[1])).map(x=>`<span class="st ${x[0]}">${T(x[1])} ${c(x[1])}</span>`).join("")}${s.updated?`<span>${T("Updated {x}",{x:day(s.updated,{day:"numeric",month:"long",year:"numeric"})})}</span>`:""}</p>`};
 const day=(d,o)=>new Date(d+"T00:00").toLocaleDateString(KA?"kn-IN-u-nu-latn":"en-IN",o);
 const openSite=(id,scroll)=>{const s=D.sites.find(s=>s.id==id);open=s?id:null;zoom=1;
  $$(".tab").forEach(t=>{const on=t.dataset.open==id;t.classList.toggle("is",on);t.setAttribute("aria-expanded",on)});tabs.classList.toggle("has",!!s);

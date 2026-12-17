@@ -54,7 +54,7 @@ window.KN = {
   "Opens on to": "ಎದುರಿನ ರಸ್ತೆ", "9 m (30 ft)": "9 ಮೀ (30 ಅಡಿ)", "Internal road": "ಒಳ ರಸ್ತೆ", "Internal and village road": "ಒಳ ರಸ್ತೆ ಮತ್ತು ಗ್ರಾಮ ರಸ್ತೆ",
   "Entrance road": "ಪ್ರವೇಶ ರಸ್ತೆ", "Loop road": "ಸುತ್ತು ರಸ್ತೆ", "Main road": "ಮುಖ್ಯ ರಸ್ತೆ", "First lane": "ಮೊದಲನೇ ಬೀದಿ", "Second lane": "ಎರಡನೇ ಬೀದಿ",
   "Ask about this plot": "ಈ ನಿವೇಶನದ ಬಗ್ಗೆ ಕೇಳಿ", "At the plot edge": "ನಿವೇಶನದ ಅಂಚಿನಲ್ಲಿ",
-  "Status": "ಸ್ಥಿತಿ", "Available": "ಲಭ್ಯವಿದೆ", "On hold": "ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ", "Sold": "ಮಾರಾಟವಾಗಿದೆ", "Ask us": "ನಮ್ಮನ್ನು ಕೇಳಿ", "Updated {x}": "ನವೀಕರಿಸಿದ್ದು: {x}",
+  "Status": "ಸ್ಥಿತಿ", "Available": "ಲಭ್ಯವಿದೆ", "Booked": "ಬುಕ್ ಆಗಿದೆ", "SOLD": "ಮಾರಿದೆ", "BOOKED": "ಬುಕ್", "Sold out": "ಮಾರಾಟವಾಗಿದೆ", "Ask us": "ನಮ್ಮನ್ನು ಕೇಳಿ", "Updated {x}": "ನವೀಕರಿಸಿದ್ದು: {x}",
   "Send on WhatsApp": "ವಾಟ್ಸ್ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ", "Copy link": "ಲಿಂಕ್ ನಕಲಿಸಿ", "Link copied": "ಲಿಂಕ್ ನಕಲಾಗಿದೆ", "Show this plot to your family": "ಈ ನಿವೇಶನವನ್ನು ಮನೆಯವರಿಗೆ ತೋರಿಸಿ",
   "Plot {n}, {site}: {area} sq ft, road on the {face}.": "ನಿವೇಶನ {n}, {site}: {area} ಚದರ ಅಡಿ, ರಸ್ತೆ ಇರುವ ದಿಕ್ಕು {face}.",
   "This layout is illustrative until its survey is ready.": "ಸರ್ವೆ ಸಿದ್ಧವಾಗುವವರೆಗೆ ಇದು ಮಾದರಿ ನಕ್ಷೆ.",

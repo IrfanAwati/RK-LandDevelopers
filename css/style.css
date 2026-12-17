@@ -84,3 +84,5 @@ footer{display:grid;grid-template-columns:150px 1fr 1fr;gap:24px 56px;align-item
 #info dl{margin-top:20px}#stage #info dl{margin-top:0}
 @media(max-width:700px){:lang(kn) .name,:lang(kn) .tab.is .name{font-size:min(15cqw,calc(92cqw / var(--n)));top:84px}:lang(kn) .tab>img,:lang(kn) .tab.is>img{top:calc(96px + min(10cqw,62cqw / var(--n)))}}
 .hero .bg{object-position:50% 60%}.eve .bg{object-position:70% 60%}.eve::before{background:linear-gradient(90deg,#0a122099,#0a122010 70%)}
+
+.plan .pt{font-weight:800;letter-spacing:.02em}#stage:not([data-site=mudhol]) .plan:not(.zoomed) .pt{transform:translateY(3px)}.plan .pl.bk polygon{fill:color-mix(in srgb,var(--mute) 38%,var(--p-plot))}.plan .pl.bk text{opacity:.9}.plan .pl.bk.on polygon{fill:var(--go)}

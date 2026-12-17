@@ -18,15 +18,16 @@ window.RK = {
 
   /* Sites.
      lat/lon: town or village position. Right-click the real site in Google Maps to copy its exact position.
-     sold: plot numbers already sold, e.g. [3, 8, 21]. They turn grey on the plan.
-     hold: plot numbers someone has reserved, e.g. [5]. They turn yellow.
+     sold: plot numbers already sold, e.g. [3, 8, 21]. They turn grey and say SOLD.
+     hold: plot numbers someone has booked, e.g. [5]. They turn yellow and say BOOKED.
+     demo: made-up numbers, shown only when ?demo is in the address, to see how sold and booked plots look.
      updated: the day you last checked the two lists, as "2026-12-17". Once it is set, every other plot is shown as
               "Available", so fill it in only when the lists are complete. While it is "", the page says "Ask us". */
   sites: [
     /* MUDHOL: traced from the 2026-27 survey drawing for Belagali village.
        plots: number, corner points, sides in metres [top, right, bottom, left], road side(s). */
     { id: "mudhol", name: "Mudhol", kn: "ಮುಧೋಳ", knw: 4, district: "Belagali village, Mudhol taluk", districtKn: "ಬೆಳಗಲಿ ಗ್ರಾಮ, ಮುಧೋಳ ತಾಲ್ಲೂಕು", lat: 16.3833, lon: 75.1628, photo: "images/land-0.webp",
-      line: "Our surveyed layout, with 43 plots and a broad green across the middle.", lineKn: "43 ನಿವೇಶನಗಳು ಮತ್ತು ಮಧ್ಯದಲ್ಲಿ ವಿಶಾಲ ಹಸಿರು ಇರುವ ನಮ್ಮ ಸರ್ವೆ ಆದ ಬಡಾವಣೆ.", sold: [], hold: [], updated: "", survey: true,
+      line: "Our surveyed layout, with 43 plots and a broad green across the middle.", lineKn: "43 ನಿವೇಶನಗಳು ಮತ್ತು ಮಧ್ಯದಲ್ಲಿ ವಿಶಾಲ ಹಸಿರು ಇರುವ ನಮ್ಮ ಸರ್ವೆ ಆದ ಬಡಾವಣೆ.", sold: [], hold: [], demo: { sold: [3, 20, 41], hold: [12] }, updated: "", survey: true,
       boundary: [[463,277],[915,298],[886,1052],[896,1430],[900,1654],[908,2100],[903,2185],[872,2494],[868,2583],[858,2700],[865,2923],[869,3044],[872,3165],[867,3230],[857,3358],[329,3462],[357,3040],[393,2450],[433,1647],[421,1595],[384,1431],[345,1380],[375,1145]],
       plots: [
         [1,[[463,277],[569,282],[554,394],[450,394]],[9,9.3,9,9.9],"E"],
@@ -85,7 +86,7 @@ window.RK = {
     /* RAMDURG and MAHALINGPUR: illustrative layouts, in feet.
        row: plots side by side; col: plots stacked. sizes = frontage, face = side the road is on. */
     { id: "ramdurg", name: "Ramdurg", kn: "ರಾಮದುರ್ಗ", knw: 5, district: "Belagavi district", districtKn: "ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ", lat: 15.9450, lon: 75.2968, photo: "images/land-1.webp",
-      line: "One loop road, with a long green in the middle.", lineKn: "ಒಂದು ಸುತ್ತು ರಸ್ತೆ, ಮಧ್ಯದಲ್ಲಿ ಉದ್ದನೆಯ ಹಸಿರು.", sold: [], hold: [], updated: "",
+      line: "One loop road, with a long green in the middle.", lineKn: "ಒಂದು ಸುತ್ತು ರಸ್ತೆ, ಮಧ್ಯದಲ್ಲಿ ಉದ್ದನೆಯ ಹಸಿರು.", sold: [], hold: [], demo: { sold: [4, 18, 31], hold: [25] }, updated: "",
       boundary: [[45,0],[430,10],[500,105],[492,345],[425,412],[70,402],[0,320],[5,80]], gate: [250,407],
       roads: [ {n:"Entrance road",w:40,r:[230,345,40,80]}, {n:"Loop road",w:30,r:[65,65,370,30]}, {n:"Loop road",w:30,r:[65,315,370,30]}, {n:"Loop road",w:30,r:[65,65,30,280]}, {n:"Loop road",w:30,r:[405,65,30,280]} ],
       rows: [
@@ -99,7 +100,7 @@ window.RK = {
       roadLabels: [[250,81],[250,331],[80,200,1],[420,200,1]] },
 
     { id: "mahalingpur", name: "Mahalingpur", kn: "ಮಹಾಲಿಂಗಪುರ", knw: 8, district: "Bagalkot district", districtKn: "ಬಾಗಲಕೋಟೆ ಜಿಲ್ಲೆ", lat: 16.3880, lon: 75.1116, photo: "images/land-2.webp",
-      line: "Deep plots along two quiet lanes off a wide main road.", lineKn: "ಅಗಲವಾದ ಮುಖ್ಯ ರಸ್ತೆಯಿಂದ ಸಾಗುವ ಎರಡು ಶಾಂತ ಬೀದಿಗಳಲ್ಲಿ ಉದ್ದನೆಯ ನಿವೇಶನಗಳು.", sold: [], hold: [], updated: "",
+      line: "Deep plots along two quiet lanes off a wide main road.", lineKn: "ಅಗಲವಾದ ಮುಖ್ಯ ರಸ್ತೆಯಿಂದ ಸಾಗುವ ಎರಡು ಶಾಂತ ಬೀದಿಗಳಲ್ಲಿ ಉದ್ದನೆಯ ನಿವೇಶನಗಳು.", sold: [], hold: [], demo: { sold: [5, 18, 28], hold: [35] }, updated: "",
       boundary: [[0,60],[190,0],[480,40],[505,200],[455,330],[120,375],[8,270]], gate: [3,190],
       roads: [ {n:"Main road",w:40,r:[-20,170,530,40]}, {n:"First lane",w:30,r:[150,0,30,380]}, {n:"Second lane",w:30,r:[300,0,30,380]} ],
       rows: [
